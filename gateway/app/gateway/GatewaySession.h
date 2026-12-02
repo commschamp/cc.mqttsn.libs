@@ -100,6 +100,7 @@ private:
     DataBuf m_brokerData;
     Timestamp m_tickReqTs;
     std::list<Ptr> m_fwdEncSessions;
+    unsigned m_postCount = 0U;
     bool m_brokerConnected = false;
     bool m_destructing = false;
     bool m_hadBrokerData = false;
