@@ -80,8 +80,8 @@ bool GatewayApp::start(int argc, const char* argv[])
                                 return sessionPtr == ptr.get();
                             });
 
-                    assert(iter != m_sessions.end());
                     if (iter == m_sessions.end()) {
+                        // Can be deleted by the same client ID report
                         return;
                     }
 

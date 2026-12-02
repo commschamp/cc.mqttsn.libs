@@ -52,14 +52,20 @@ GatewaySession::GatewaySession(
     m_reconnectTimer(io),
     m_session(session)
 {
-    logInfo() << "New encapsulated session" << std::endl;
+    logInfo() << "New encapsulated session: " << session << std::endl;
 }
 
 GatewaySession::~GatewaySession()
 {
     logInfo() << "Terminating session for client: " << m_clientId << std::endl;
     m_destructing = true;
+    m_sessionPtr.reset();
     m_fwdEncSessions.clear();
+
+    while (0U < m_postCount) {
+        // Make sure the object is alive until all posted callbacks have been executed
+        m_io.run_one();
+    }
 }
 
 bool GatewaySession::start()
@@ -89,10 +95,13 @@ bool GatewaySession::start()
 
 void GatewaySession::doTerminate()
 {
+    ++m_postCount;
     boost::asio::post(
         m_io,
         [this]()
         {
+            assert(0U < m_postCount);
+            --m_postCount;
             assert(m_termReqCb);
             m_termReqCb();
         });
@@ -330,10 +339,13 @@ bool GatewaySession::startSession()
                         return;
                     }
 
+                    ++m_postCount;
                     boost::asio::post(
                         m_io,
                         [this, iter]()
                         {
+                            assert(0U < m_postCount);
+                            --m_postCount;
                             m_fwdEncSessions.erase(iter);
                         });
                 });
@@ -354,10 +366,14 @@ bool GatewaySession::startSession()
             }
 
             assert(fwdEncSession != nullptr);
+            ++m_postCount;
             boost::asio::post(
                 m_io,
                 [this, fwdEncSession]()
                 {
+                    assert(0U < m_postCount);
+                    --m_postCount;
+
                     auto iter =
                         std::find_if(
                             m_fwdEncSessions.begin(), m_fwdEncSessions.end(),
@@ -368,8 +384,8 @@ bool GatewaySession::startSession()
                                 return sPtr->m_session == fwdEncSession;
                             });
 
-                    assert(iter != m_fwdEncSessions.end());
                     if (iter == m_fwdEncSessions.end()) {
+                        // Could be deleted by the destructor
                         return;
                     }
 
