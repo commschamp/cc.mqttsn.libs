@@ -23,22 +23,22 @@ class TestMsgHandler;
 
 using TestMqttsnMessage =
     cc_mqttsn::Message<
-        comms::option::IdInfoInterface,
-        comms::option::ReadIterator<const std::uint8_t*>,
-        comms::option::WriteIterator<std::uint8_t*>,
-        comms::option::Handler<TestMsgHandler>,
-        comms::option::LengthInfoInterface,
-        comms::option::RefreshInterface
+        comms::option::app::IdInfoInterface,
+        comms::option::app::ReadIterator<const std::uint8_t*>,
+        comms::option::app::WriteIterator<std::uint8_t*>,
+        comms::option::app::Handler<TestMsgHandler>,
+        comms::option::app::LengthInfoInterface,
+        comms::option::app::RefreshInterface
     >;
 
 using TestMqttMessage =
     cc_mqtt311::Message<
-        comms::option::IdInfoInterface,
-        comms::option::ReadIterator<const std::uint8_t*>,
-        comms::option::WriteIterator<std::uint8_t*>,
-        comms::option::Handler<TestMsgHandler>,
-        comms::option::LengthInfoInterface,
-        comms::option::RefreshInterface
+        comms::option::app::IdInfoInterface,
+        comms::option::app::ReadIterator<const std::uint8_t*>,
+        comms::option::app::WriteIterator<std::uint8_t*>,
+        comms::option::app::Handler<TestMsgHandler>,
+        comms::option::app::LengthInfoInterface,
+        comms::option::app::RefreshInterface
     >;
 
 CC_MQTTSN_ALIASES_FOR_ALL_MESSAGES_DEFAULT_OPTIONS(, Msg_SN, TestMqttsnMessage)
