@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <limits>
 
+#include "comms/Assert.h"
 #include "comms/process.h"
 
 #include "session_op/Connect.h"
@@ -372,7 +373,7 @@ void SessionImpl::programNextTimeout()
         return;
     }
 
-    GASSERT(m_nextTickProgramCb != nullptr);
+    COMMS_ASSERT(m_nextTickProgramCb != nullptr);
     m_nextTickProgramCb(delay);
     m_state.m_tickReq = delay;
 }
@@ -383,7 +384,7 @@ void SessionImpl::updateTimestamp()
         return;
     }
 
-    GASSERT(m_cancelTickCb);
+    COMMS_ASSERT(m_cancelTickCb);
     m_state.m_timestamp += m_cancelTickCb();
     m_state.m_tickReq = 0U;
     updateOps();
@@ -398,7 +399,7 @@ void SessionImpl::updateOps()
 
 void SessionImpl::apiCallExit()
 {
-    GASSERT(0U < m_state.m_callStackCount);
+    COMMS_ASSERT(0U < m_state.m_callStackCount);
     --m_state.m_callStackCount;
 
     if (m_state.m_terminating) {

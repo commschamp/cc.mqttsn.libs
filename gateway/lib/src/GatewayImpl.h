@@ -27,9 +27,9 @@ public:
 
     using Message =
         cc_mqttsn::Message<
-        comms::option::IdInfoInterface,
-            comms::option::WriteIterator<std::uint8_t*>,
-            comms::option::LengthInfoInterface
+            comms::option::app::IdInfoInterface,
+            comms::option::app::WriteIterator<std::uint8_t*>,
+            comms::option::app::LengthInfoInterface
         >;
 
     using AdvertiseMsg = cc_mqttsn::message::Advertise<Message>;

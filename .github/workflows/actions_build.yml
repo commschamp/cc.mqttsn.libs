@@ -8,9 +8,9 @@ on:
       - '**'
 
 env:
-  COMMS_TAG: v5.6
-  CC_MQTTSN_TAG: v3.0.7
-  CC_MQTT311_TAG: v3.0.7
+  COMMS_TAG: v6.0
+  CC_MQTTSN_TAG: v3.1
+  CC_MQTT311_TAG: v3.1
   WIN_BOOST_VERSION: "1.87.0"
   WIN_BOOST_DIR: "C:/local/boost_1_87_0"
 
@@ -85,7 +85,7 @@ jobs:
       fail-fast: false
       matrix:
         type: [Debug, Release, MinSizeRel]
-        cc_ver: [13, 14, 15]
+        cc_ver: [13, 14, 15, 16]
         cpp: [17, 20, 23]
         sanitize: [ON, OFF]
         exclude:

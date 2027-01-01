@@ -3,7 +3,7 @@ project ("cc_mqttsn_libs")
 
 option (CC_MQTTSN_WARN_AS_ERR "Do NOT treat warning as error" ON)
 option (CC_MQTTSN_CLIENT_DEFAULT_LIB "Build and install default variant of MQTT-SN Client library" ON)
-option (CC_MQTTSN_CLIENT_LIB_FORCE_PIC "Force Position Independent Code (PIC) when compiling client library(ies)" OFF)
+option (CC_MQTTSN_CLIENT_LIB_FORCE_PIC "Force Position Independent Code (PIC) when compiling client library(ies)" ON)
 option (CC_MQTTSN_CLIENT_APPS "Build and install client applications" ${CC_MQTTSN_CLIENT_DEFAULT_LIB})
 option (CC_MQTTSN_GATEWAY_LIB "Build and install MQTT-SN gateway library" ON)
 option (CC_MQTTSN_GATEWAY_LIB_FORCE_PIC "Force Position Independent Code (PIC) when compiling gateway library" OFF)

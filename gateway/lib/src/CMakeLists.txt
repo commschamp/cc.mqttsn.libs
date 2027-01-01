@@ -70,7 +70,7 @@ function (lib_mqttsn_gateway)
         ${name} PROPERTIES
         VERSION "${CC_MQTTSN_GW_VERSION}"
         SOVERSION "${major_ver}.${minor_ver}"
-    )    
+    )
 
     write_basic_package_version_file(
         ${CMAKE_CURRENT_BINARY_DIR}/${name}ConfigVersion.cmake

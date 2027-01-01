@@ -29,20 +29,20 @@ class MsgHandler;
 
 using MqttsnMessage =
     cc_mqttsn::Message<
-        comms::option::IdInfoInterface,
-        comms::option::ReadIterator<const std::uint8_t*>,
-        comms::option::WriteIterator<std::uint8_t*>,
-        comms::option::Handler<MsgHandler>,
-        comms::option::LengthInfoInterface
+        comms::option::app::IdInfoInterface,
+        comms::option::app::ReadIterator<const std::uint8_t*>,
+        comms::option::app::WriteIterator<std::uint8_t*>,
+        comms::option::app::Handler<MsgHandler>,
+        comms::option::app::LengthInfoInterface
     >;
 
 using MqttMessage =
     cc_mqtt311::Message<
-        comms::option::IdInfoInterface,
-        comms::option::ReadIterator<const std::uint8_t*>,
-        comms::option::WriteIterator<std::uint8_t*>,
-        comms::option::Handler<MsgHandler>,
-        comms::option::LengthInfoInterface
+        comms::option::app::IdInfoInterface,
+        comms::option::app::ReadIterator<const std::uint8_t*>,
+        comms::option::app::WriteIterator<std::uint8_t*>,
+        comms::option::app::Handler<MsgHandler>,
+        comms::option::app::LengthInfoInterface
     >;
 
 using MqttsnGwOptions =

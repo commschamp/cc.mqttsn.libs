@@ -26,7 +26,7 @@ include (${CMAKE_DEFAULT_CONFIG_VARS} NO_POLICY_SCOPE)
 #########################################
 
 macro (set_default_opt name)
-    set (${name} "comms::option::EmptyOption")
+    set (${name} "comms::option::app::EmptyOption")
 endmacro()
 
 #########################################
